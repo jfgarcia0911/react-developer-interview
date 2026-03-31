@@ -13,3 +13,15 @@ export const getAnimeById = async (id) => {
   console.log(res.data);
   return res.data.data;
 };
+
+
+export const  getAllAnime = async (page = 1) => {
+  const res = await axios.get(`${BASE_URL}/anime?page=${page}`);
+  console.log(res.data);
+  return res.data.data;
+}
+export const postAnime = async (anime) => {
+  const res = await axios.post(`${BASE_URL}/anime`, anime);
+  console.log(res.data);
+  return res.data;
+}
